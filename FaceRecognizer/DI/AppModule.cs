@@ -1,8 +1,8 @@
 ﻿
-using CaptureFace.ViewModels;
-using CaptureFace.Views;
+using FaceRecognizer.ViewModels;
+using FaceRecognizer.Views;
 
-namespace CaptureFace.DI;
+namespace FaceRecognizer.DI;
 
 public static class AppModule
 {

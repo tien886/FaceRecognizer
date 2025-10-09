@@ -1,12 +1,12 @@
-using CaptureFace.Models;
-using CaptureFace.ViewModels;
+using FaceRecognizer.Models;
+using FaceRecognizer.ViewModels;
 using CommunityToolkit.Maui.Views;
 using CommunityToolkit.Mvvm.Input;
 using System.Diagnostics;
 using System.Net.Http.Json;
 using System.Threading.Tasks;
 
-namespace CaptureFace.Views;
+namespace FaceRecognizer.Views;
 
 public partial class ChupKhuonMatView : Popup
 {
@@ -16,7 +16,7 @@ public partial class ChupKhuonMatView : Popup
 		InitializeComponent();
 		BindingContext = vm;
 		vm.SetCurrentPopup(this);
-        string picturesPath = @"E:\UIT_AUTUMN2025-2026\IT008\FastAPI_C#MaUI\CaptureFace\CaptureFace\Resources\Images";
+        string picturesPath = @"E:\UIT_AUTUMN2025-2026\IT008\FastAPI_C#MaUI\FaceRecognizer\FaceRecognizer\Resources\Images";
         saveFolderPath = Path.Combine(picturesPath, "MyAppPhotos");
 
         Directory.CreateDirectory(saveFolderPath);

@@ -2,7 +2,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
-namespace CaptureFace.ViewModels;
+namespace FaceRecognizer.ViewModels;
 
 public partial class ChupKhuonMatViewModel : ObservableObject
 {

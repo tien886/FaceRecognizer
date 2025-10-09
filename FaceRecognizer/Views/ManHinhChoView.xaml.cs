@@ -1,6 +1,6 @@
-using CaptureFace.ViewModels;
+using FaceRecognizer.ViewModels;
 
-namespace CaptureFace.Views;
+namespace FaceRecognizer.Views;
 
 public partial class ManHinhChoView : ContentPage
 {

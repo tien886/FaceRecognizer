@@ -1,7 +1,7 @@
 ﻿
 using System.Text.Json.Serialization;
 
-namespace CaptureFace.Models;
+namespace FaceRecognizer.Models;
 
 public class User
 {

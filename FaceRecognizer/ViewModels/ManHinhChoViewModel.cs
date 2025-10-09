@@ -1,10 +1,10 @@
 ﻿
-using CaptureFace.Views;
+using FaceRecognizer.Views;
 using CommunityToolkit.Maui.Views;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
-namespace CaptureFace.ViewModels;
+namespace FaceRecognizer.ViewModels;
     
 public partial class ManHinhChoViewModel : ObservableObject
 {
