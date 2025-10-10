@@ -1,4 +1,6 @@
-﻿using Microsoft.Extensions.Logging;
+﻿using CommunityToolkit.Maui;
+using FaceRecognizer.DI;
+using Microsoft.Extensions.Logging;
 
 namespace FaceRecognizer
 {
@@ -9,6 +11,8 @@ namespace FaceRecognizer
             var builder = MauiApp.CreateBuilder();
             builder
                 .UseMauiApp<App>()
+                .UseMauiCommunityToolkit()
+                .UseMauiCommunityToolkitCamera()
                 .ConfigureFonts(fonts =>
                 {
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
@@ -16,9 +20,15 @@ namespace FaceRecognizer
                 });
 
 #if DEBUG
-    		builder.Logging.AddDebug();
+            builder.Logging.AddDebug();
 #endif
-
+            builder.Services.RegisterDependency();
+            var appBuilder = builder.Build();
+            _ = Task.Run(async () =>
+            {
+                using var scope = appBuilder.Services.CreateScope();
+            }
+                );
             return builder.Build();
         }
     }
