@@ -16,8 +16,8 @@ public partial class ChupKhuonMatView : Popup
 		InitializeComponent();
 		BindingContext = vm;
 		vm.SetCurrentPopup(this);
-        string picturesPath = @"E:\UIT_AUTUMN2025-2026\IT008\FastAPI_C#MaUI\FaceRecognizer\FaceRecognizer\Resources\Images";
-        saveFolderPath = Path.Combine(picturesPath, "MyAppPhotos");
+        string picturesPath = @"E:\UIT_AUTUMN2025-2026\IT008\FaceRecognizer\FaceRecognizer\FaceRecognizer\Resources\Images";
+        saveFolderPath = Path.Combine(picturesPath, "ImageVault");
 
         Directory.CreateDirectory(saveFolderPath);
     }
