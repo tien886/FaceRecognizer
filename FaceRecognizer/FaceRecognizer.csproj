@@ -74,4 +74,8 @@
 	  </MauiXaml>
 	</ItemGroup>
 
+	<ItemGroup>
+	  <Folder Include="Resources\Images\ImageVault\" />
+	</ItemGroup>
+
 </Project>
