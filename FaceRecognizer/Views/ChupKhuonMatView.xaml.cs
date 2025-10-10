@@ -89,7 +89,7 @@ public partial class ChupKhuonMatView : Popup
         Debug.WriteLine(encodedstring);
         Debug.WriteLine(vm.TenSV);
         Debug.WriteLine(vm.MSSV);
-        var response = client.PostAsJsonAsync("http://127.0.0.1:8000/register_face_process", inputdata);
+        var response = client.PostAsJsonAsync("http://127.0.0.1:8000/register_face", inputdata);
         
     }
 
