@@ -12,6 +12,8 @@ public static class AppModule
         services.AddTransient<ManHinhChoView>();
         services.AddTransient<ChupKhuonMatViewModel>();
         services.AddTransient<ManHinhChoViewModel>();
+        services.AddTransient<DiemDanhView>();
+        services.AddTransient<DiemDanhViewModel>();
         return services;
     }
 }
