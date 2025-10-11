@@ -17,7 +17,7 @@ public partial class ChupKhuonMatView : Popup
 		BindingContext = vm;
 		vm.SetCurrentPopup(this);
         string picturesPath = @"E:\UIT_AUTUMN2025-2026\IT008\FaceRecognizer\FaceRecognizer\FaceRecognizer\Resources\Images";
-        saveFolderPath = Path.Combine(picturesPath, "ImageVault");
+        saveFolderPath = Path.Combine(picturesPath, "RegisterFace");
 
         Directory.CreateDirectory(saveFolderPath);
     }
@@ -33,24 +33,6 @@ public partial class ChupKhuonMatView : Popup
         var vm = BindingContext as ChupKhuonMatViewModel;
         var encodedstring = "";
         Debug.WriteLine("HI");
-        // other gate for requirement of dispatcher 
-        //if (Dispatcher.IsDispatchRequired)
-        //{
-        //    string fileName = $"{vm.MSSV}.jpg";
-        //    string filePath = Path.Combine(saveFolderPath, fileName);
-        //    using var fileStream = File.Create(filePath);
-        //    e.Media.CopyTo(fileStream);
-        //    Debug.WriteLine(filePath);
-        //    try
-        //    {
-        //        var encodedstring = EncodeImageToBase64(filePath);
-        //        Debug.WriteLine(encodedstring);
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        Debug.WriteLine(ex.ToString());
-        //    }
-        //}
         try
         {
             string fileName = $"{vm.MSSV}.jpg";

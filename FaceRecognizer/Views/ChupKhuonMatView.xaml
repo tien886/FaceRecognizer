@@ -6,7 +6,7 @@
                x:Class="FaceRecognizer.Views.ChupKhuonMatView"
                x:DataType="viewmodels:ChupKhuonMatViewModel"
                CanBeDismissedByTappingOutsideOfPopup="False"
-               Size="900,500"
+               Size="900,550"
                HorizontalOptions="Center"
                VerticalOptions="Center"
                Color="Transparent">
@@ -14,10 +14,9 @@
 
         <VerticalStackLayout
             WidthRequest="900"
-            HeightRequest="500"
+            HeightRequest="550"
             Padding="10"
             Spacing="5"
-            BackgroundColor="#222"
             >
             <!-- Label -->
             <Label 
@@ -32,8 +31,8 @@
                 StrokeShape="RoundRectangle 11" 
                 HorizontalOptions="Center">
                 <toolkit:CameraView
-                    HeightRequest="300"
-                    WidthRequest="500"
+                    HeightRequest="280"
+                    WidthRequest="498"
                     BackgroundColor="Transparent"
                     x:Name="Camera"
                     MediaCaptured="Camera_MediaCaptured"
@@ -41,37 +40,49 @@
             </Border>
     
             <!-- Close Button -->
-            <Button
-                Text="Chụp"
-                BackgroundColor="LightBlue"
-                TextColor="White"
-                CornerRadius="8"
-                WidthRequest="100"
-                Clicked="CaptureImageClicked" />
-            <HorizontalStackLayout>
-            <Label
-                Text="Nhập mã số sinh viên"
-                />
-            <Entry
-                Text="{Binding MSSV}"
-                WidthRequest="100"
-                />
+            
+            <VerticalStackLayout HorizontalOptions="Center">
+                <Label
+                    Text="Nhập mã số sinh viên "
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    />
+                <Border StrokeShape="RoundRectangle 11" Margin="5">
+                    <Entry
+                        Text="{Binding MSSV}"
+                        WidthRequest="100"
+                        />
+                 </Border>
                 <Label
                 Text="Nhập tên sinh viên"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
                 />
-                <Entry
-                Text="{Binding TenSV}"
-                WidthRequest="100"
+                <Border StrokeShape="RoundRectangle 11" Margin="5">
+                    <Entry
+                    Text="{Binding TenSV}"
+                    WidthRequest="100"
                 />
+                </Border>
+            </VerticalStackLayout>
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="20">
+                <Button
+                    Text="Chụp"
+                    BackgroundColor="LightBlue"
+                    TextColor="White"
+                    CornerRadius="8"
+                    WidthRequest="100"
+                    Clicked="CaptureImageClicked" />
+                <Button
+                    Text="Thoát"
+                    BackgroundColor="Red"
+                    TextColor="White"
+                    CornerRadius="8"
+                    WidthRequest="100"
+                    Command="{Binding ClosePopupCommand}" 
+                    
+                    />
             </HorizontalStackLayout>
-
-            <Button
-                Text="Thoát"
-                BackgroundColor="Red"
-                TextColor="White"
-                CornerRadius="8"
-                WidthRequest="100"
-                Command="{Binding ClosePopupCommand}" />
         </VerticalStackLayout>
     </Border>
 </toolkit:Popup>
