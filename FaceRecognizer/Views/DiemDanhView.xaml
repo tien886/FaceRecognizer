@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<toolkit:Popup xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:viewmodels="clr-namespace:FaceRecognizer.ViewModels"
+             x:Class="FaceRecognizer.Views.DiemDanhView"
+             x:DataType ="viewmodels:DiemDanhViewModel"
+             CanBeDismissedByTappingOutsideOfPopup="False"
+             Size="1000,600"
+             HorizontalOptions="Center"
+             VerticalOptions="Center"
+             Color="Transparent">
+    <Border StrokeShape="RoundRectangle 11" BackgroundColor="White">
+
+        <VerticalStackLayout
+            WidthRequest="1000"
+            HeightRequest="600"
+            Padding="10"
+            Spacing="5"
+            >
+            <!-- Label -->
+            <Label 
+                Text="Ghi danh"
+                TextColor="White"
+                FontAttributes="Bold"
+                HorizontalOptions="Center" />
+
+            <!-- Camera Container -->
+            <Border
+                Padding="0"
+                StrokeShape="RoundRectangle 11" 
+                HorizontalOptions="Center">
+                <toolkit:CameraView
+                    HeightRequest="430"
+                    WidthRequest="762"
+                    BackgroundColor="Transparent"
+                    x:Name="Camera"
+                    MediaCaptured="Camera_MediaCaptured"
+                    />
+            </Border>
+
+            <!-- Close Button -->
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="20">
+                <Button
+                    Text="Bắt đầu điểm danh"
+                    BackgroundColor="LightBlue"
+                    TextColor="White"
+                    CornerRadius="8"
+                    WidthRequest="100"
+                    Clicked="CaptureImageClicked" />
+                <Button
+                    Text="Dừng điểm danh"
+                    BackgroundColor="LightBlue"
+                    TextColor="White"
+                    CornerRadius="8"
+                    WidthRequest="100"
+                    Clicked="StopCaptureClicked" />
+                <Button
+                    Text="Thoát"
+                    BackgroundColor="Red"
+                    TextColor="White"
+                    CornerRadius="8"
+                    WidthRequest="100"
+                    Command="{Binding ClosePopupCommand}" 
+                
+                    />
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+    </Border>
+</toolkit:Popup>
