@@ -14,10 +14,19 @@ public partial class ManHinhChoViewModel : ObservableObject
         _serviceProvider = serviceProvider;
     }
     [RelayCommand]
-    public async Task StartCamera()
+    public async Task FaceRegister()
     {
         var chupKhuonMatViewModel = _serviceProvider.GetRequiredService<ChupKhuonMatViewModel>();
         var newpopup = new ChupKhuonMatView(chupKhuonMatViewModel);
+        var mainpage = Application.Current?.MainPage;
+        if (mainpage != null)
+            await mainpage.ShowPopupAsync(newpopup);
+    }
+    [RelayCommand]
+    public async Task CheckAttendance()
+    {
+        var diemDanhViewModel = _serviceProvider.GetRequiredService<DiemDanhViewModel>();
+        var newpopup = new DiemDanhView(diemDanhViewModel);
         var mainpage = Application.Current?.MainPage;
         if (mainpage != null)
             await mainpage.ShowPopupAsync(newpopup);

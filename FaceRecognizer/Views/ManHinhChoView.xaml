@@ -9,16 +9,26 @@
         <VerticalStackLayout >
             <Label 
                 Margin="10"
-                Text="TAKE PICTURE HERE"
+                Text="ĐIỂM DANH LỚP HỌC"
                 VerticalOptions="Center" 
                 HorizontalOptions="Center" />
-            <Button
-                Text="CAMERA"
-                TextColor="White"
-                BackgroundColor="Green"
-                WidthRequest="100"
-                Command="{Binding StartCameraCommand}"
-                />
+            <Border StrokeShape="RoundRectangle 11" WidthRequest="200">
+                <Button
+                    Text="ĐĂNG KÍ KHUÔN MẶT"
+                    TextColor="White"
+                    BackgroundColor="Green"
+                    Command="{Binding FaceRegisterCommand}"
+                    />
+            </Border>
+            <Border StrokeShape="RoundRectangle 11" WidthRequest="200">
+                <Button 
+                    Text="ĐIỂM DANH"
+                    TextColor="Green"
+                    BackgroundColor="White"
+                    Command="{Binding CheckAttendanceCommand}"
+                    />
+            </Border>
+            
         </VerticalStackLayout>
     </VerticalStackLayout>
 </ContentPage>
