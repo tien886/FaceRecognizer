@@ -13,12 +13,15 @@ namespace FaceRecognizer.Views;
 
 public partial class DiemDanhView : Popup
 {
+    private DiemDanhViewModel _vm;
+    static List<string> recognized_IDs = new List<string>();
     string saveFolderPath;
     bool isStop = false;
     public DiemDanhView(DiemDanhViewModel vm)
 	{
 		InitializeComponent();
 		BindingContext = vm;
+        _vm = vm;
 		vm.setCurrentpopup(this);
         string picturesPath = @"E:\UIT_AUTUMN2025-2026\IT008\FaceRecognizer\FaceRecognizer\FaceRecognizer\Resources\Images";
         saveFolderPath = Path.Combine(picturesPath, "CheckAttendance");
@@ -79,6 +82,8 @@ public partial class DiemDanhView : Popup
             if(response.IsSuccessStatusCode)
             {
                 var resultObj = await response.Content.ReadFromJsonAsync<ResultAttendanceCheck>();
+                CheckCheckedID(resultObj.User_ID,ref recognized_IDs);
+                _vm.setRecognizedIDs(recognized_IDs);
                 foreach(var item in resultObj.User_ID)
                 {
                     Debug.WriteLine(item);
@@ -119,15 +124,14 @@ public partial class DiemDanhView : Popup
         {
             isStop = false;
             await Camera.StartCameraPreview(CancellationToken.None);
-            var vm = BindingContext as DiemDanhViewModel;
             while (true)
             {
                 await Camera.CaptureImage(CancellationToken.None);
                 Debug.WriteLine("SENDING IMAGE | 5fps");
                 Task.Delay(5000);
-                if (vm.isStop || isStop) break;
+                if (_vm.isStop || isStop) break;
             }
-            if (vm.isStop || isStop) Camera.StopCameraPreview();
+            if (_vm.isStop || isStop) Camera.StopCameraPreview();
         }
         catch(Exception ex)
         {
@@ -146,6 +150,17 @@ public partial class DiemDanhView : Popup
         catch (Exception ex)
         {
             Debug.WriteLine("ERROR: ", ex);
+        }
+    }
+    private void CheckCheckedID(List<string> Dynamic,ref List<string> Static)
+    {
+        if(Dynamic.Count == 0 || Static.Count == 0) return;
+        foreach (var item in Dynamic)
+        {
+            if (!Static.Contains(item))
+            {
+                Static.Add(item);
+            }
         }
     }
 }
