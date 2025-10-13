@@ -6,15 +6,15 @@
              x:Class="FaceRecognizer.Views.DiemDanhView"
              x:DataType ="viewmodels:DiemDanhViewModel"
              CanBeDismissedByTappingOutsideOfPopup="False"
-             Size="1000,600"
+             Size="1300,800"
              HorizontalOptions="Center"
              VerticalOptions="Center"
              Color="Transparent">
     <Border StrokeShape="RoundRectangle 11" BackgroundColor="White">
 
         <VerticalStackLayout
-            WidthRequest="1000"
-            HeightRequest="600"
+            WidthRequest="1300"
+            HeightRequest="800"
             Padding="10"
             Spacing="5"
             >
@@ -62,8 +62,25 @@
                     CornerRadius="8"
                     WidthRequest="100"
                     Command="{Binding ClosePopupCommand}" 
-                
                     />
+            </HorizontalStackLayout>
+            <HorizontalStackLayout VerticalOptions="Center" HorizontalOptions="Center">
+                <VerticalStackLayout >
+                    <Border WidthRequest="300" StrokeShape="RoundRectangle 11" HeightRequest="30" >
+                        <Label 
+                            VerticalOptions="Center" HorizontalOptions="Center"
+                            Text="Những chú chó trước màn hình"
+                            />
+                        
+                    </Border>
+                    <CollectionView ItemsSource="{Binding RecognizedIDs}" VerticalOptions="Center" HorizontalOptions="Center">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Label Text="{Binding .}" />
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
             </HorizontalStackLayout>
         </VerticalStackLayout>
     </Border>

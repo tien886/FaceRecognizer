@@ -18,8 +18,8 @@ public partial class ChupKhuonMatView : Popup
 		vm.SetCurrentPopup(this);
         string picturesPath = @"E:\UIT_AUTUMN2025-2026\IT008\FaceRecognizer\FaceRecognizer\FaceRecognizer\Resources\Images";
         saveFolderPath = Path.Combine(picturesPath, "RegisterFace");
-
         Directory.CreateDirectory(saveFolderPath);
+        Camera.ZoomFactor = 3.0f;
     }
 
     private async void CaptureImageClicked(object sender, EventArgs e)

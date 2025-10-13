@@ -13,12 +13,15 @@ namespace FaceRecognizer.Views;
 
 public partial class DiemDanhView : Popup
 {
+    private readonly DiemDanhViewModel _vm;
+    private static List<string> recognized_IDs = new List<string>();
     string saveFolderPath;
     bool isStop = false;
     public DiemDanhView(DiemDanhViewModel vm)
 	{
 		InitializeComponent();
 		BindingContext = vm;
+        _vm = vm;
 		vm.setCurrentpopup(this);
         string picturesPath = @"E:\UIT_AUTUMN2025-2026\IT008\FaceRecognizer\FaceRecognizer\FaceRecognizer\Resources\Images";
         saveFolderPath = Path.Combine(picturesPath, "CheckAttendance");
@@ -79,17 +82,14 @@ public partial class DiemDanhView : Popup
             if(response.IsSuccessStatusCode)
             {
                 var resultObj = await response.Content.ReadFromJsonAsync<ResultAttendanceCheck>();
-                foreach(var item in resultObj.User_ID)
-                {
-                    Debug.WriteLine(item);
-                }
+                CheckCheckedAttendance(resultObj.User_ID);
             }
             Debug.WriteLine($"[AUTO] Upload status: {response.StatusCode}");
         }
         catch (Exception ex)
         {
             Debug.WriteLine($"[AUTO] Upload failed: {ex.Message}");
-        }
+        } 
     }
 
     
@@ -119,15 +119,15 @@ public partial class DiemDanhView : Popup
         {
             isStop = false;
             await Camera.StartCameraPreview(CancellationToken.None);
-            var vm = BindingContext as DiemDanhViewModel;
+            //await Task.Delay(500);
             while (true)
             {
                 await Camera.CaptureImage(CancellationToken.None);
-                Debug.WriteLine("SENDING IMAGE | 5fps");
-                Task.Delay(5000);
-                if (vm.isStop || isStop) break;
+                Debug.WriteLine("SENDING IMAGE | 1fps");
+                await Task.Delay(2000);
+                if (_vm.isStop || isStop) break;
             }
-            if (vm.isStop || isStop) Camera.StopCameraPreview();
+            if (_vm.isStop || isStop) Camera.StopCameraPreview();
         }
         catch(Exception ex)
         {
@@ -146,6 +146,13 @@ public partial class DiemDanhView : Popup
         catch (Exception ex)
         {
             Debug.WriteLine("ERROR: ", ex);
+        }
+    }
+    private void CheckCheckedAttendance(List<string> Dynamic)
+    {
+        foreach (var item in Dynamic)
+        {
+            _vm.AddRecognizedID(item);
         }
     }
 }
